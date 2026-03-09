@@ -1,0 +1,53 @@
+---
+---
+<footer class="glass">
+	<div class="container footer-content">
+		<div class="brand">
+			<div class="logo"><span>Paraspur</span>.dir</div>
+			<p>A smart, single-page directory for the people of Gonda.</p>
+		</div>
+		<div class="copyright">
+			&copy; {new Date().getFullYear()} Paraspur Directory. Built for Core Web Vitals.
+		</div>
+	</div>
+</footer>
+
+<style>
+	footer {
+		margin-top: 4rem;
+		padding: 4rem 0 2rem;
+		border-radius: 2rem 2rem 0 0;
+	}
+
+	.footer-content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 2rem;
+		text-align: center;
+	}
+
+	.logo {
+		font-size: 1.5rem;
+		font-weight: 700;
+		font-family: 'Outfit', sans-serif;
+		margin-bottom: 0.5rem;
+	}
+
+	.logo span {
+		color: var(--primary);
+	}
+
+	.brand p {
+		color: var(--text-dim);
+		font-size: 0.9rem;
+	}
+
+	.copyright {
+		font-size: 0.8rem;
+		color: var(--text-dim);
+		border-top: 1px solid var(--border-light);
+		padding-top: 2rem;
+		width: 100%;
+	}
+</style>

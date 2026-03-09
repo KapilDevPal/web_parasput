@@ -1,0 +1,50 @@
+[
+  {
+    "id": "tulsi-smarak",
+    "name": "Tulsi Smarak Inter College",
+    "category": "School",
+    "description": "A prominent inter college in Paraspur providing quality education.",
+    "location": "Paraspur, Gonda",
+    "tags": ["Education", "Inter College"]
+  },
+  {
+    "id": "tulsidas-birthplace",
+    "name": "Rajapur (Tulsidas Birthplace)",
+    "category": "Popular Place",
+    "description": "Historical site, known as the birthplace of the famous poet-saint Goswami Tulsidas.",
+    "location": "8km from Paraspur",
+    "tags": ["Historical", "Tourism"]
+  },
+  {
+    "id": "mahakavi-tulsidas-college",
+    "name": "Mahakavi Tulsidas P.G. College",
+    "category": "College",
+    "description": "Affiliated with Maa Pateswari University, offering higher education in the region.",
+    "location": "Paraspur, Gonda",
+    "tags": ["Higher Education", "College"]
+  },
+  {
+    "id": "sukhar-khet",
+    "name": "Sukhar Khet (Paska)",
+    "category": "Popular Place",
+    "description": "A significant mythological and religious site south of Paraspur.",
+    "location": "10km from Paraspur",
+    "tags": ["Religious", "Mythology"]
+  },
+  {
+    "id": "swami-vivekananda-school",
+    "name": "Swami Vivekananda School",
+    "category": "School",
+    "description": "Local school dedicated to holistic development and modern education.",
+    "location": "Paraspur, Gonda",
+    "tags": ["Education", "School"]
+  },
+  {
+    "id": "leela-shah-gurukul",
+    "name": "Swami Leela Shah Convent (Gurukul)",
+    "category": "School",
+    "description": "Convent public school offering traditional and modern educational values.",
+    "location": "Belsar Road, Paraspur",
+    "tags": ["Convent", "Education"]
+  }
+]

@@ -1,0 +1,215 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import DirectoryCard from '../components/DirectoryCard.astro';
+import places from '../content/directory/places.json';
+
+const categories = [...new Set(places.map(p => p.category))];
+---
+
+<Layout title="Local Directory | Paraspur, Gonda">
+	<Navbar />
+
+	<main>
+		<section class="hero">
+			<div class="container">
+				<div class="hero-content animate-fade-in">
+					<h1 class="gradient-text">Discover <br/><span>Paraspur, Gonda</span></h1>
+					<p>Explore the best schools, colleges, and popular places in our local directory. Built for speed and performance.</p>
+					<div class="search-bar glass">
+						<input type="text" id="directorySearch" placeholder="Search schools, businesses, or places..." />
+						<button>Search</button>
+					</div>
+				</div>
+			</div>
+			<div class="hero-bg"></div>
+		</section>
+
+		<section id="directory" class="container">
+			<div class="section-header">
+				<h2>Local Directory</h2>
+				<div class="filters">
+					<button class="filter-btn active" data-category="all">All</button>
+					{categories.map(cat => (
+						<button class="filter-btn" data-category={cat}>{cat}</button>
+					))}
+				</div>
+			</div>
+
+			<div class="directory-grid" id="directoryGrid">
+				{places.map(place => (
+					<div class="grid-item" data-category={place.category} data-name={place.name.toLowerCase()}>
+						<DirectoryCard {...place} />
+					</div>
+				))}
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+
+	<script>
+		const searchInput = document.getElementById('directorySearch') as HTMLInputElement;
+		const gridItems = document.querySelectorAll('.grid-item');
+		const filterButtons = document.querySelectorAll('.filter-btn');
+
+		function filterDirectory() {
+			const searchTerm = searchInput?.value.toLowerCase() || "";
+			const activeCategory = document.querySelector('.filter-btn.active')?.getAttribute('data-category');
+
+			gridItems.forEach(item => {
+				const name = item.getAttribute('data-name') || '';
+				const category = item.getAttribute('data-category');
+				
+				const matchesSearch = name.includes(searchTerm);
+				const matchesCategory = activeCategory === 'all' || category === activeCategory;
+
+				if (matchesSearch && matchesCategory) {
+					(item as HTMLElement).style.display = 'block';
+				} else {
+					(item as HTMLElement).style.display = 'none';
+				}
+			});
+		}
+
+		searchInput?.addEventListener('input', filterDirectory);
+
+		filterButtons.forEach(btn => {
+			btn.addEventListener('click', () => {
+				filterButtons.forEach(b => b.classList.remove('active'));
+				btn.classList.add('active');
+				filterDirectory();
+			});
+		});
+	</script>
+</Layout>
+
+<style>
+	main {
+		padding-top: 6rem;
+	}
+
+	.hero {
+		position: relative;
+		padding: 6rem 0;
+		text-align: center;
+		overflow: hidden;
+	}
+
+	.hero-content {
+		position: relative;
+		z-index: 2;
+		max-width: 800px;
+		margin: 0 auto;
+	}
+
+	h1 {
+		font-size: 4rem;
+		line-height: 1.1;
+		margin-bottom: 1.5rem;
+	}
+
+	h1 span {
+		color: var(--primary);
+	}
+
+	.hero p {
+		font-size: 1.25rem;
+		color: var(--text-dim);
+		margin-bottom: 3rem;
+	}
+
+	.search-bar {
+		display: flex;
+		gap: 0.5rem;
+		padding: 0.5rem;
+		max-width: 600px;
+		margin: 0 auto;
+		border-radius: 1.25rem;
+	}
+
+	.search-bar input {
+		flex-grow: 1;
+		background: transparent;
+		border: none;
+		padding: 0.75rem 1rem;
+		color: white;
+		outline: none;
+		font-size: 1rem;
+	}
+
+	.search-bar button {
+		background: var(--primary);
+		color: white;
+		border: none;
+		padding: 0.75rem 1.5rem;
+		border-radius: 0.75rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: 0.3s;
+	}
+
+	.hero-bg {
+		position: absolute;
+		top: -10%;
+		left: 50%;
+		transform: translateX(-50%);
+		width: 1000px;
+		height: 800px;
+		background: radial-gradient(circle at center, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+		z-index: 1;
+		pointer-events: none;
+	}
+
+	.section-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+		margin-bottom: 3rem;
+		padding-top: 4rem;
+	}
+
+	h2 {
+		font-size: 2.5rem;
+	}
+
+	.filters {
+		display: flex;
+		gap: 0.75rem;
+	}
+
+	.filter-btn {
+		background: var(--glass);
+		border: 1px solid var(--border-light);
+		color: var(--text-dim);
+		padding: 0.5rem 1.25rem;
+		border-radius: 0.75rem;
+		cursor: pointer;
+		transition: 0.3s;
+		font-size: 0.9rem;
+	}
+
+	.filter-btn:hover {
+		color: var(--text-main);
+		border-color: var(--primary);
+	}
+
+	.filter-btn.active {
+		background: var(--primary);
+		color: white;
+		border-color: var(--primary);
+	}
+
+	.directory-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+		gap: 2rem;
+	}
+
+	@media (max-width: 768px) {
+		h1 { font-size: 2.5rem; }
+		.section-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+		.filters { overflow-x: auto; width: 100%; padding-bottom: 0.5rem; }
+	}
+</style>
